@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shazaan Bukhari — Kashmir Photographer &amp; Filmmaker">
 <meta property="og:description" content="Homeland. Kashmir has a beauty that hurts. Photography, reels and documentary from Baramulla.">
-<meta property="og:image" content="https://shazan.sbnapps.com/homeland.jpg">
+<meta property="og:image" content="https://shazan.sbnapps.com/g01.jpg">
 <meta property="og:url" content="https://shazan.sbnapps.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,9 +49,15 @@ a{color:inherit}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;align-items:end}
-.scene,.scene svg,.hero-photo,#snow{position:absolute;inset:0;width:100%;height:100%}
-.hero-photo{object-fit:cover;opacity:0;transition:opacity 2s;filter:saturate(.8) contrast(1.05)}
-.hero-photo.ok{opacity:.72}
+.scene,.scene svg,#snow{position:absolute;inset:0;width:100%;height:100%}
+.montage{position:absolute;inset:-10% -4%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;transform:rotate(-4deg) scale(1.08);opacity:0;transition:opacity 2.4s}
+.montage.ok{opacity:.62}
+.col{display:flex;flex-direction:column;gap:10px;animation:colup 70s linear infinite}
+.col:nth-child(even){animation-name:coldown;animation-duration:85s}
+.col img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;filter:saturate(.85) contrast(1.05) brightness(.9)}
+@keyframes colup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes coldown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media(max-width:600px){.montage{grid-template-columns:repeat(3,minmax(0,1fr))}.col:nth-child(n+4){display:none}}
 .layer{will-change:transform}
 .fog{position:absolute;left:-50%;width:200%;height:40%;background:radial-gradient(ellipse at center,rgba(216,214,206,.16),transparent 65%);filter:blur(20px);animation:drift 40s linear infinite}
 .fog.f1{bottom:12%}.fog.f2{bottom:-4%;animation-duration:60s;animation-direction:reverse;opacity:.8}
@@ -211,7 +217,7 @@ footer a{text-decoration:none}
         <circle cx="300" cy="770" r="3" fill="#f3d9a0"/>
       </g>
     </svg>
-    <img class="hero-photo" src="homeland.jpg" alt="" onload="this.classList.add('ok')" onerror="this.remove()">
+    <div class="montage" id="montage"></div>
     <div class="fog f1"></div><div class="fog f2"></div>
     <canvas id="snow"></canvas>
     <div class="vignette"></div>
@@ -374,6 +380,22 @@ s.onload=()=>{
   window.instgrm.Embeds.process();
 };
 document.body.appendChild(s);
+
+/* hero montage of his Instagram feed: g01..g10.jpg + featured shots */
+{
+  const pics=['g01','mother','g02','g03','g04','g05','hazratbal','g06','g07','g08','g09','g10'].map(n=>n+'.jpg');
+  const m=document.getElementById('montage'),cols=5;let ok=0;
+  const probe=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src});
+  Promise.all(pics.map(probe)).then(list=>{
+    const good=list.filter(Boolean);if(good.length<4)return;
+    for(let c=0;c<cols;c++){let set=good.filter((_,i)=>i%cols===c);
+      while(set.length<4)set=set.concat(good[(c*3+set.length)%good.length]);
+      const col=document.createElement('div');col.className='col';
+      set.concat(set).forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';im.loading='eager';col.appendChild(im)});
+      m.appendChild(col)}
+    m.classList.add('ok');
+  });
+}
 
 /* headline word reveal */
 const h=document.getElementById('headline');
