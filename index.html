@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shazaan Bukhari — Kashmir Photographer &amp; Filmmaker">
 <meta property="og:description" content="Homeland. Kashmir has a beauty that hurts. Photography, reels and documentary from Baramulla.">
-<meta property="og:image" content="https://shazan.sbnapps.com/g01.jpg">
+<meta property="og:image" content="https://shazan.sbnapps.com/shazan-g01.jpg">
 <meta property="og:url" content="https://shazan.sbnapps.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -383,7 +383,7 @@ document.body.appendChild(s);
 
 /* hero montage of his Instagram feed: g01..g10.jpg + featured shots */
 {
-  const pics=['g01','mother','g02','g03','g04','g05','hazratbal','g06','g07','g08','g09','g10'].map(n=>n+'.jpg');
+  const pics=['g01','mother','g02','g03','g04','g05','hazratbal','g06','g07','g08','g09','g10'].map(n=>'shazan-'+n+'.jpg');
   const m=document.getElementById('montage'),cols=5;let ok=0;
   const probe=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src});
   Promise.all(pics.map(probe)).then(list=>{
