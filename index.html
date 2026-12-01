@@ -114,10 +114,10 @@ a{color:inherit}
 .quote .lamp{position:absolute;left:50%;top:-140px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(circle,rgba(216,201,168,.22),transparent 65%);animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.5;transform:scale(1.1)}}
 
-.quote .wrapq{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1100px;margin:0 auto;text-align:left;position:relative}
+.quote .wrapq{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:clamp(28px,5vw,72px);align-items:center;max-width:1100px;margin:0 auto;text-align:left;position:relative}
 .quote figure{margin:0;border-radius:4px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .quote figure img{display:block;width:100%;height:auto}
-.quote .wrapq blockquote{margin:0;max-width:16ch}
+.quote .wrapq blockquote{margin:0 auto;max-width:18ch}
 @media(max-width:760px){.quote .wrapq{grid-template-columns:minmax(0,1fr);text-align:center}.quote figure{max-width:280px;margin:0 auto}.quote .wrapq blockquote{margin:0 auto}}
 
 /* november gallery */
@@ -295,7 +295,6 @@ footer a{text-decoration:none}
 <section class="band quote" aria-label="Featured quote">
   <div class="lamp" aria-hidden="true"></div>
   <div class="wrapq">
-    <figure class="rv"><img src="img/l/nov-07.jpg" alt="A mother sitting on a city sidewalk at night, holding her child" loading="lazy" width="1013" height="1800"></figure>
     <div>
       <blockquote id="quote">While the world walks past, a mother carries her entire universe.</blockquote>
       <cite>From the street documentary that reached 16K people — and moved them to ask how to help.</cite>
@@ -392,7 +391,7 @@ const works=[
   {t:'Kashmir Has A Beauty That Hurts',tag:'Kashmir cinema',d:'Night, fog and Hazratbal in autumn.',u:IG+'p/DScNswzk7aI/',img:'hazratbal.jpg',art:'hazratbal'},
   {t:'Winter Journey',tag:'Reel · Film',d:'A long journey on snow roads, shot and edited as one film.',u:IG+'reel/DT7KIAkkwgj/',img:'winter.jpg',art:'winter'},
   {t:'River Valley',tag:'Reel · Nature',d:'A Himalayan river and the scale of the valley.',u:IG+'reel/DKCKE8xvmKn/',img:'river.jpg',art:'river'},
-  {t:'A Mother\'s Universe',tag:'Street documentary',d:'The story that reached 16K people and moved them to help.',u:IG+'p/Df2IU-wBbgU/',img:'img/t/nov-07.jpg',art:'mother'}
+  {t:'A Mother\'s Universe',tag:'Street documentary',d:'The story that reached 16K people and moved them to help.',u:IG+'p/Df2IU-wBbgU/',img:'mother.jpg',art:'mother'}
 ];
 const base='<rect width="400" height="500" fill="url(#sky)"/>';
 const arts={
@@ -431,7 +430,7 @@ document.body.appendChild(s);
 
 /* hero montage of his Instagram feed: g01..g10.jpg + featured shots */
 {
-  const pics=Array.from({length:22},(_,i)=>'img/t/nov-'+String(i+1).padStart(2,'0')+'.jpg');
+  const pics=Array.from({length:22},(_,i)=>'img/t/nov-'+String(i+1).padStart(2,'0')+'.jpg').filter(p=>!p.includes('nov-07'));
   const m=document.getElementById('montage'),cols=5;let ok=0;
   const probe=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(src);i.onerror=()=>r(null);i.src=src});
   Promise.all(pics.map(probe)).then(list=>{
